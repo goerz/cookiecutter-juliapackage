@@ -3,6 +3,10 @@
 
 JULIA ?= julia
 
+# Unlike `Pkg.instantiate()`, `Pkg.resolve()` does not install the General
+# registry into a fresh depot, so add it first if no registry is available.
+INSTANTIATE := using Pkg; isempty(Pkg.Registry.reachable_registries()) && Pkg.Registry.add(); Pkg.resolve(); Pkg.instantiate()
+
 define PRINT_HELP_JLSCRIPT
 rx = r"^([a-z0-9A-Z_-]+):.*?##[ ]+(.*)$$"
 for line in eachline()
@@ -69,15 +73,15 @@ distclean: clean ## Restore to a clean checkout state
 
 test/Manifest.toml: test/Project.toml
 	@git config --local blame.ignoreRevsFile .git-blame-ignore-revs
-	$(JULIA) --project=test -e 'using Pkg; Pkg.resolve(); Pkg.instantiate()'
+	$(JULIA) --project=test -e '$(INSTANTIATE)'
 	@touch $@  # mark as instantiated (empty file) on Julia >= 1.12
 
 docs/Manifest.toml: docs/Project.toml
 	@git config --local blame.ignoreRevsFile .git-blame-ignore-revs
-	$(JULIA) --project=docs -e 'using Pkg; Pkg.resolve(); Pkg.instantiate()'
+	$(JULIA) --project=docs -e '$(INSTANTIATE)'
 	@touch $@  # mark as instantiated (empty file) on Julia >= 1.12
 
 # The shared workspace manifest (Julia >= 1.12 only), used by `make devrepl`.
 Manifest.toml: Project.toml test/Project.toml docs/Project.toml
 	@git config --local blame.ignoreRevsFile .git-blame-ignore-revs
-	$(JULIA) --project=. -e 'using Pkg; Pkg.resolve(); Pkg.instantiate()'
+	$(JULIA) --project=. -e '$(INSTANTIATE)'
