@@ -10,7 +10,7 @@ However, before opening the PR, consider first discussing the change you wish to
 
 To make a good PR, follow these steps:
 
-1. Add adequate description in the Pull Request, or cite the corresponding issue if one exists by using `#` and the issue number.
+1. Write the commit messages and the pull request description following the guidelines at <https://github.com/goerz/commit-pr-messages>. Reference the corresponding issue, if one exists, in the pull request description.
 2. Ensure all tests pass locally before starting the pull request (see below).
 3. Ensure all that any change or new feature is reflected in the documentation. Make sure the documentation builds without errors locally (see below).
 4. Format all source code consistently with the existing project. This can be automated (see below).
